@@ -1,0 +1,108 @@
+APK整包覆盖安装
+Unity启动逻辑里走到整包更新流程，Unity调用Android接口，Andorid底层负责下载覆盖安装等操作。
+
+=====================================
+1、untiy代码
+=====================================
+void UnityUpdate() 
+{
+   AndroidJavaClass jc = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+   AndroidJavaObject jo = jc.GetStatic<AndroidJavaObject>("currentActivity");
+   jo.Call("JavaUpdate", "http://192.168.30.203:8080/yyjw/test/yyjw.apk");
+}
+
+=====================================
+2、Java代码
+=====================================
+@SupperessLint("NewApi") public Class MainActivity extends UnityPlayerActivity implements OnClickListener
+{
+    public static String UpgradeInstallPackageUrl = "";
+    ....
+ 
+	//下载覆盖安装公开接口
+	public void UpdateInstallPackage(string url)
+	{
+		UpgradeInstallPackageUrl = url;
+		InstallPackage();
+	}
+
+	//下载APK程序代码
+	private void InstallPackage(String httpUrl) 
+	{
+		// TODO Auto-generated method stub
+		new Thread()
+		{
+			final String fileName = "yyjw.apk";
+			File tmpFile = new File("/sdcard/update");
+			if (!tmpFile.exists()) {
+					tmpFile.mkdir();
+			}
+			final File file = new File("/sdcard/update/" + fileName);
+			try {
+				URL url = new URL( UpgradeInstallPackageUrl  );
+				try {
+					HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+					InputStream is = conn.getInputStream();
+					FileOutputStream fos = new FileOutputStream(file);
+					byte[] buf = new byte[256];
+					conn.connect();
+					double count = 0;
+					if (conn.getResponseCode() >= 400) {
+						Toast.makeText(Main.this, "连接超时", Toast.LENGTH_SHORT).show();
+					} else {
+						while (count <= 100) {
+							if (is != null) {
+								int numRead = is.read(buf);
+								if (numRead <= 0) {
+										break;
+								} else {
+										fos.write(buf, 0, numRead);
+								}
+							} else {
+								break;
+							}
+						}
+					}
+					conn.disconnect();
+					fos.close();
+					is.close();
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			} 
+			catch (MalformedURLException e)
+			{
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			openFile(file);
+		}.start();
+	}
+			
+	//安装APK程序代码
+	private void openFile(File file) 
+	{
+		// TODO Auto-generated method stub
+		Log.e("OpenFile", file.getName());
+		Intent intent = new Intent();
+		intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+		intent.setAction(android.content.Intent.ACTION_VIEW);
+		intent.setDataAndType(Uri.fromFile(file), "application/vnd.android.package-archive");
+		startActivity(intent);
+	}
+}
+
+Ps:
+java代码要在eclipse下写的最后需要打成“.jar”文件，放到Unity工程的plugin目录下 
+
+
+参考文献 
+Android实现应用下载并自动安装apk包的代码
+http://blog.csdn.net/heikefangxian23/article/details/38582021
+下载APK，安装代码
+http://www.2cto.com/kf/201212/173062.html
+非常详细的测试unity与android之间的通讯操作
+http://www.narkii.com/club/thread-320335-1.html
+Unity3D研究院之打开Activity与调用JAVA代码传递参数
+http://www.xuanyusong.com/archives/667
