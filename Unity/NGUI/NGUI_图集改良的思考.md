@@ -1,10 +1,6 @@
 #Ngui打包的一点思考
 
-## ngui 自带的图集 优化空间不好 考虑用tp打包 
-
-### 2016-3-30
-
-最后还是不行 因为如果编辑到运行 再从运行到编辑 你编辑变为90 再到编辑变为180了就 最后还是放弃用ngui原生的图集打包算了
+ngui 自带的图集 优化空间不好 考虑用tp打包 
 
 ### 2016-3-29
 
@@ -87,43 +83,57 @@ UISprite.cs
 		}
 	}
 
+### 2016-3-30
+
+最后还是不行 因为如果编辑到运行 再从运行到编辑 你编辑变为90 再到编辑变为180了就 最后还是放弃用ngui原生的图集打包算了
+
+### 2016-7-14
+
+其实没有这么复杂，如果有旋转的话
+我这边直接在fill的时候判断一下，进行顶点的变换就好了，
+
+不过这一块涉及到矩阵，呵呵，有点麻烦了吧
+
+UISprite.cs
+
+    public override void SimpleFill(BetterList<Vector3> verts, BetterList<Vector2> uvs, BetterList<Color32> cols)
+    {
+        Vector4 v = drawingDimensions;
+        Vector4 u = drawingUVs;
+        Color32 c = drawingColor;
+		
+        if (mSprite == null) mSprite = atlas.GetSprite(spriteName);
+        if (mSprite != null && mSprite.rotated)
+        {
+            verts.Add(new Vector3(-1.0f * v.y, v.x));
+            verts.Add(new Vector3(-1.0f * v.w, v.x));
+            verts.Add(new Vector3(-1.0f * v.w, v.z));
+            verts.Add(new Vector3(-1.0f * v.y, v.z));
+        }
+		//1  2
+		//0  3
+        else
+        {
+            verts.Add(new Vector3(v.x, v.y));
+            verts.Add(new Vector3(v.x, v.w));
+            verts.Add(new Vector3(v.z, v.w));
+            verts.Add(new Vector3(v.z, v.y));
+        }
+        
+
+        uvs.Add(new Vector2(u.x, u.y));
+        uvs.Add(new Vector2(u.x, u.w));
+        uvs.Add(new Vector2(u.z, u.w));
+        uvs.Add(new Vector2(u.z, u.y));
+
+        cols.Add(c);
+        cols.Add(c);
+        cols.Add(c);
+        cols.Add(c);
+    }
 
 
-## UILabel怎么进行首行缩进
-
-有人问了一个问题，UILabel怎么进行首行缩进，第一感觉是加两格空格，回答不行。
 
 
-自己建了个Label测试，不行，多打几个字直接换行了。囧
-
-
-百度无结果。
-
-
-NGUI官网搜索，无结果，好像有说英文下是可以的，还有说右对齐的，还有说字体里面没有空格符的.......都不是我要的结果。
-
-
-Google,返了几页后，发现一片文章 NGUI的坑，关键语句“最后发现需要输入全角的空格才能自动将排版缩进”，测试，果然，感谢原作者
-
-
-猜测，根据NGUI搜索的一个资料，有个帖子作者回答说是字体里没有对应的空格符，我们使用的是中文动态字体，可能里面的放的是全角的空格
-
-
-然而非首行缩进是半角也是可以打出空格的。。。
-
-
-等有时间查下源码，这个坑先随手记一下
-
-
-
-## [unity游戏优化之ETC压缩和 Alpha通道处理，让飞起来【NGUI篇】](http://www.xiaobao1993.com/853.html)
-
-http://www.tasharen.com/forum/index.php?topic=6956.0
-
-Render Queue VS Sorting Layer
-
-http://answers.unity3d.com/questions/671540/render-queue-vs-sorting-layer.html
-
-http://edu.manew.com/article/9
 
 
