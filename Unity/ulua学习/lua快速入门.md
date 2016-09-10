@@ -1,7 +1,10 @@
 # lua 语言快速入门
 
-
 ## 环境搭建
+
+IDE
+    
+    ZeroBraneStudioEduPack
 
 ## 数据类型
 	
@@ -43,22 +46,6 @@
 * while loop
 * for loop
 
-## Table  
-
-* as arry
-* as key-value
-
-Tables are created using table constructors, which are defined using curly brackets, e.g. { } . To define an empty table we can do the following.
-    
-    > t = {}    -- construct an empty table and assign it to variable "t"
-
-## Functions
-
-Functions are created with the function keyword as follows:
-
-    function ( args ) body end
-
-##
 
 
 

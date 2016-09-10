@@ -27,10 +27,13 @@ Lua has some syntax sugar to make storing a function in a variable look nicer:
 
 define table
 
+
+Tables are created using table constructors, which are defined using curly brackets, e.g. { } . To define an empty table we can do the following.
+    
+    > t = {}    -- construct an empty table and assign it to variable "t"
+
 as array
-
 as list
-
 as key-value map
 
 ## Object Orientation
