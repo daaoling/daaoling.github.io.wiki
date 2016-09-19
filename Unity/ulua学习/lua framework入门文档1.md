@@ -28,7 +28,7 @@ Main.lua
     test = {}
 
     function test.Start()
-    logWarn("................. test.Start");
+        logWarn("................. test.Start");
     end
 
 ![luabehaviour](./pic/luabehaviour.png)
@@ -51,15 +51,5 @@ Main.lua
         logWarn("................. OnClick"..go.name);
     end
 
----
 
-## 框架MVC的整合
-
-* pureMVC
-
----
-
-* 运行流程
-
-![1](./pic/ulua时序图.png)
 

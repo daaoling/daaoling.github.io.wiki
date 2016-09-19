@@ -1,8 +1,22 @@
 # lua framework 入门文档2
 
-* LuaManager 工具模块讲解
+
+* 框架MVC的整合
+    * pureMVC 
+    * 时序图
+* LuaManager
     * LuaLooper => timer
     * lua event dispatch
+
+## 框架MVC的整合
+
+* pureMVC
+
+---
+
+* 时序图
+
+![1](./pic/ulua时序图.png)
 
 ## LuaManager 模块讲解
 
@@ -24,4 +38,6 @@ useage:
         print "now delay finish"
     end
 
- * lua event dispatch
+---
+
+* lua event dispatch
