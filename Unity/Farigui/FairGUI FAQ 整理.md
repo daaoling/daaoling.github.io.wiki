@@ -8,3 +8,6 @@
     【传说】谷主<support@fairygui.com>  17:59:08
     就是序列帧动画。完不完美我不知道。。。UI上常用的就是序列帧，也最容易制作。
 
+2.GUI.Repaint 的绘制问题
+
+![GUI.Repaint](./pic/GUI.Repaint.png)
