@@ -19,7 +19,7 @@
     然后我只好百度云下载 FairyGUI-u4-1_5_3.unitypackage
     替换工程目录Assets\FairyGUI\Examples\Resources\UI 就好了
 
-## 别人的套路
+## 别人的问题
 
 1.GUI.Repaint 的绘制问题
 
@@ -34,4 +34,17 @@
 ![关于图集打包的一点讨论1](./pic/关于图集打包的一点讨论1.png)
 ![关于图集打包的一点讨论2](./pic/关于图集打包的一点讨论2.png)
 
-完蛋完蛋 紫琥珀姐姐名花有主了
+4.fairgui tool 冒泡 tip 的讨论
+
+![fairgui tool tip的讨论1](./pic/tip的讨论1.png)
+
+![fairgui tool tip的讨论2](./pic/tip的讨论2.png)
+
+![fairgui tool tip的讨论3](./pic/tip的讨论3.png)
+
+## 貌似是坑
+
+![坑1](./pic/坑1.png)
+![坑2](./pic/坑2.png)
+
+---
