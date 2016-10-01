@@ -1,4 +1,4 @@
-#ulua 框架的相关名字解释
+#ulua 一些加密的研究
 
 
 苹果要求老的app需要在6月份后支持64位，新的app从2.1开始就必须支持64bit。
@@ -19,3 +19,15 @@ luavm: mac使用luac编译, iOS 使用luac (luavm)
 luajit_ios: ios可以选择使用luajit2.1beta编译字节码
 
 http://blog.csdn.net/michaelpengcn/article/details/50844068
+
+
+AppConst.cs
+
+    public const bool LuaByteMode = false;                     //Lua字节码模式-默认关闭 
+
+如果使用编码方式的话要注意 ios 底层库是用luajit2.1的
+
+pc: build_win32.sh build_win64.h (mingw + luajit2.0.4) 
+android: build_arm.sh build_x86.sh (mingw + luajit2.0.4) 
+mac: build_osx.sh (xcode + luac5.1.5 luajit can't run in unity5) 
+ios: build_ios.sh (xcode + luajit2.1 beta) 
