@@ -51,6 +51,7 @@ you can create an option file containing a [mysqld] section to specify values fo
 As of MySQL 5.7.6, the Zip Archive no longer includes a data directory. 
 To initialize a MySQL installation by creating the data directory and populating the tables in the mysql system database, 
 initialize MySQL using either --initialize or --initialize-insecure
+depending on whether you want the server to generate a random initial password for the 'root'@'localhost' account.
 For additional information, see Section 2.10.1.1, [Initializing the Data Directory Using mysqld](http://dev.mysql.com/doc/refman/5.7/en/data-directory-initialization-mysqld.html)
 	
 	mysqld --initialize-insecure --user=mysql
