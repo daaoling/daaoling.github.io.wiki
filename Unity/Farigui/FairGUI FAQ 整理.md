@@ -30,6 +30,7 @@
 
 ![FariGUI输入法的一个问题](./pic/FariGUI输入法的一个问题.png)
 
+
 3.关于图集打包的一点讨论
 
 ![关于图集打包的一点讨论1](./pic/关于图集打包的一点讨论1.png)
@@ -42,6 +43,12 @@
 ![fairgui tool tip的讨论2](./pic/tip的讨论2.png)
 
 ![fairgui tool tip的讨论3](./pic/tip的讨论3.png)
+
+5.input_dll的相关问题
+
+![input_dll_1](./pic/input_dll_1.png)
+![input_dll_2](./pic/input_dll_2.png)
+![input_dll_3](./pic/input_dll_3.png)
 
 ## 貌似是坑
 
