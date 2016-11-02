@@ -4,7 +4,7 @@
 
 * 自己的问题
 * 别人的问题
-* 貌似是坑
+* 貌似是谷主的坑
 
 ## 自己的问题
 
@@ -14,11 +14,20 @@
     【传说】谷主<support@fairygui.com>  17:59:08
     就是序列帧动画。完不完美我不知道。。。UI上常用的就是序列帧，也最容易制作。
 
+2016.11.2 更新
+
+    好吧，挺2逼的，实际上导入序列帧之后，会生成一个 **.jta **.xml 文件来表示moveclip控件..
+    而不是 **.jta导入的,新手嘛，可以理解的喽
+
 2.Exception: FairyGUI: invalid package 'UI/Bag@'?
 
     这个问题我也很奇怪，好像是解析xml报错了，我是从github clone 下来的，
     然后我只好百度云下载 FairyGUI-u4-1_5_3.unitypackage
-    替换工程目录Assets\FairyGUI\Examples\Resources\UI 就好了
+    然后重新导入就好了
+
+3.编辑器更新到2.4.5版本 1、增加了生成代码的功能  这个功能干啥用的?
+
+
 
 ## 别人的问题
 
@@ -42,6 +51,12 @@
 ![fairgui tool tip的讨论2](./pic/tip的讨论2.png)
 
 ![fairgui tool tip的讨论3](./pic/tip的讨论3.png)
+
+5.事件派发的要求
+
+![事件派发的要求](./pic/事件派发的要求.png)
+
+![事件派发的要求2](./pic/事件派发的要求2.png)
 
 ## 貌似是坑
 
