@@ -51,7 +51,17 @@
 
 ![fairgui tool tip的讨论3](./pic/tip的讨论3.png)
 
-5.事件派发的要求
+5.pop menu 讨论
+
+![popMenu的讨论1](./pic/popMenu的讨论1.png)
+
+![popMenu的讨论2](./pic/popMenu的讨论2.png)
+
+![popMenu的讨论3](./pic/popMenu的讨论3.png)
+
+![popMenu的讨论4](./pic/popMenu的讨论4.png)
+
+6.事件派发的要求
 
 ![事件派发的要求](./pic/事件派发的要求.png)
 
@@ -60,6 +70,8 @@
 ## 貌似是坑
 
 ![坑1](./pic/坑1.png)
+
 ![坑2](./pic/坑2.png)
 
+![编辑器相关bug](./pic/编辑器相关bug.png)
 ---
