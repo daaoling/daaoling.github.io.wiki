@@ -1,0 +1,412 @@
+
+您查询的关键词是：handleuniformnon-uniformscale 以下是该网页在北京时间 2016年11月03日 23:58:47 的快照；
+如果打开速度慢，可以尝试快速版；如果想更新或删除快照，可以投诉快照。
+
+百度和网页 http://forum.unity3d.com/threads/handle-uniform-non-uniform-scale-in-a-shader.115675/ 的作者无关，不对其内容负责。百度快照谨为网络故障时之索引，不代表被搜索网站的即时页面。
+
+百度一下
+   
+Unity
+Services
+Made with Unity
+Learn
+Community
+Asset Store
+Get Unity
+Unity Account
+
+You need a Unity Account to shop in the Online and Asset Stores, participate in the Unity Community and manage your license portfolio. Login Create account
+Forums
+Answers
+Feedback
+Issue Tracker
+Blog
+Evangelists
+User Groups
+Navigation
+
+Home
+Unity
+Services
+Made with Unity
+Learn
+Community
+Forums
+Answers
+Feedback
+Issue Tracker
+Blog
+Evangelists
+User Groups
+Asset Store
+Get Unity
+Unity Account
+
+You need a Unity Account to shop in the Online and Asset Stores, participate in the Unity Community and manage your license portfolio. Login Create account
+Language
+
+中文
+�6�3�7�0�2�5
+Portugués
+Русский
+Espa�0�9ol
+日本语
+
+Unity Community
+Forums > Unity Community Support > Graphics > Shaders >
+Forums
+Forums
+
+Quick Links
+Search Forums
+Recent Posts
+The 5.5 Beta is now available. Click here for more details!
+Get early access to our Google Daydream Technical preview. Click here for more details!
+Become a closed-alpha partner on the new Facebook games platform. Read more about it here.
+Enter the Samsung TIZEN App Challenge for a chance to win prizes. Read more about it here.
+Download the 5.5 Beta Now Daydream Preview New Facebook Games Platform Samsung TIZEN App Challenge
+Handle Uniform Non-Uniform scale in a shader?
+
+Discussion in 'Shaders' started by Cameron860, Dec 15, 2011.
+
+Cameron860
+
+ Cameron860
+Joined:
+Jun 1, 2009
+Messages:
+748
+I have a shader that's not actually using the vertices for anything (except as a means to define where to draw) but I still want to be able to access the object scale values in an ubiquitous way for uv scaling in the fragment shader.
+
+I can get uniform scale from unity_Scale.w which works fine when my object is uniformly scaled but is there any way to know what the individual xyz component scale of an object/model-transform is if it's been non-uniformly scaled?
+
+That is, without analysing vertex positions.
+
+I thought perhaps unity_Scale.xyz would work, but they always seem to be 0 regardless of unscaled/uniform/nonuniform. Why even use a float4 for unity_Scale if only w is used???.
+
+:confused:
+
+I also tried using the _World2Object matrix x/y/z component magnitude but they too all seem to be unit length regardless of uniform/non-uniform scale.
+
+:rolleyes:
+
+I know I could pass in data via the mesh to get this but I need it to be dynamic and don't want to have to attach scripts that update mesh arrays every frame.
+ 
+Last edited: Dec 15, 2011
+Cameron860, Dec 15, 2011
+#1
+Jessy
+
+ Jessy
+Joined:
+Jun 7, 2007
+Messages:
+7,327
+Cameron said: ↑
+I also tried using the _World2Object matrix x/y/z component magnitude but they too all seem to be unit length regardless of uniform/non-uniform scale.
+Click to expand...
+That is only true if your meshes are batched.
+ 
+Jessy, Dec 15, 2011
+#2
+Cameron860
+
+ Cameron860
+Joined:
+Jun 1, 2009
+Messages:
+748
+Jessy said: ↑
+That is only true if your meshes are batched.
+Click to expand...
+Arr I see, did some tests and you're right, _World2Object x/y/z axis vectors do scale, but again only if the object scale is uniform. Got my hopes up for a moment there but I do appreciate the info, probably would have lost most of a day down the road thinking W2O was always unit length so thanks.
+
+I guess there's no simple method to tell what scale an object is inside a shader if it's been non-uniform scaled.
+ 
+Cameron860, Dec 16, 2011
+#3
+Martin-Kraus
+
+ Martin-Kraus
+Joined:
+Feb 18, 2011
+Messages:
+617
+I guess the length of the 3D vector (_Object2World[0][0], _Object2World[1][0], _Object2World[2][0]) would give you the scaling of the x axis. Similarly (_Object2World[0][1], _Object2World[1][1], _Object2World[2][1]) for the y axis etc.
+
+Please let me know whether this works.
+ 
+Martin-Kraus, Dec 18, 2011
+#4
+Aras
+
+ Aras
+Graphics Plumber Unity Technologies
+
+Joined:
+Nov 7, 2005
+Messages:
+4,514
+Currently if you're using non-uniform scale, Unity will scale the mesh on the CPU, and the shaders will already receive only pre-scaled vertex positions, normals etc. So in the shaders, everything that can happen is no scale at all or uniform scale.
+
+Why do we do this, is a long story. It's not very clever to do these days and we plan to eventually get rid of that. But for now, it's like that.
+ 
+Aras, Dec 18, 2011
+#5
+twobob likes this.
+Cameron860
+
+ Cameron860
+Joined:
+Jun 1, 2009
+Messages:
+748
+Arr, that explains a lot, thanks.
+ 
+Cameron860, Dec 18, 2011
+#6
+Matthew Scott
+
+ Matthew Scott
+Joined:
+Jan 16, 2013
+Messages:
+33
+Aras said: ↑
+Currently if you're using non-uniform scale, Unity will scale the mesh on the CPU, and the shaders will already receive only pre-scaled vertex positions, normals etc. So in the shaders, everything that can happen is no scale at all or uniform scale.
+
+Why do we do this, is a long story. It's not very clever to do these days and we plan to eventually get rid of that. But for now, it's like that.
+Click to expand...
+Hmm, my meshes are using a scale of 1, 1, 1 and I'm still having a battle with this matrix MVP. After reading here I changed the way a lot of my meshes for my particle system are created but I'm still having difficulties, which I'm assuming are related to what Jessy is saying about batching.
+
+If anyone cares to take a quick look and offer some advice that would be a real big help.
+
+http://forum.unity3d.com/threads/21...sue-amp-Matrix-MVP-Woes?p=1446312#post1446312
+ 
+Matthew Scott, Dec 9, 2013
+#7
+Stephan-B
+
+ Stephan-B
+Joined:
+Feb 23, 2011
+Messages:
+2,159
+Aras said: ↑
+Currently if you're using non-uniform scale, Unity will scale the mesh on the CPU, and the shaders will already receive only pre-scaled vertex positions, normals etc. So in the shaders, everything that can happen is no scale at all or uniform scale.
+
+Why do we do this, is a long story. It's not very clever to do these days and we plan to eventually get rid of that. But for now, it's like that.
+Click to expand...
+Any updates on when this might be changed?
+ 
+Stephan-B, Jan 1, 2014
+#8
+samizzo
+
+ samizzo
+Joined:
+Sep 7, 2011
+Messages:
+129
+bump, is this still true?
+ 
+samizzo, Jun 5, 2014
+#9
+Aras
+
+ Aras
+Graphics Plumber Unity Technologies
+
+Joined:
+Nov 7, 2005
+Messages:
+4,514
+We're fixing this in Unity 5.0. In there, mesh scaling is never done on the CPU. All the vertex shaders are expected to normalize normals & tangents after transforming them into whatever space they need for lighting.
+ 
+Aras, Jun 5, 2014
+#10
+Jessy, wuhao1117, Jes28 and 1 other person like this.
+alebasco
+
+ alebasco
+Joined:
+Apr 26, 2014
+Messages:
+5
+Hey Aras, thanks for that info. I noticed that the unity_Scale is now auto corrected out, as it is obsolete?
+
+Is there any replacement? (I'm using b17, will be upgrading to b18 soon)
+
+The overarching goal is to get a value that is the difference in position between that portion I am coloring now, and the origin of the model, so that I can apply a gradient effect on them from the top down, which works, but if the origin is at center, it does not.
+ 
+alebasco, Jan 3, 2015
+#11
+Aras
+
+ Aras
+Graphics Plumber Unity Technologies
+
+Joined:
+Nov 7, 2005
+Messages:
+4,514
+You can calculate scale(s) from the _Object2World matrix.
+ 
+Aras, Jan 5, 2015
+#12
+battou
+
+ battou
+Joined:
+Jan 25, 2011
+Messages:
+102
+Aras said: ↑
+You can calculate scale(s) from the _Object2World matrix.
+Click to expand...
+Can you please tell how to calculate scale from _Object2World matrix?
+ 
+battou, Mar 7, 2015
+#13
+aubergine
+
+ aubergine
+Joined:
+Sep 12, 2009
+Messages:
+2,321
+vertex and normals come in already scaled, but tangents do not?
+ 
+aubergine, Apr 17, 2015
+#14
+RandomOutput
+
+ RandomOutput
+Joined:
+Mar 11, 2015
+Messages:
+2
+There is probably a more efficient way to run this operation but this should give you the X,Y,Z scales applied to the object.
+Code (csharp):
+float4 modelX = float4(1.0, 0.0, 0.0, 0.0);
+float4 modelY = float4(0.0, 1.0, 0.0, 0.0);
+float4 modelZ = float4(0.0, 0.0, 1.0, 0.0);
+ 
+float4 modelXInWorld = mul(_Object2World, modelX);
+float4 modelYInWorld = mul(_Object2World, modelY);
+float4 modelZInWorld = mul(_Object2World, modelZ);
+ 
+float scaleX = length(modelXInWorld);
+float scaleY = length(modelYInWorld);
+float scaleZ = length(modelZInWorld);
+ 
+RandomOutput, May 14, 2015
+#15
+dreamerflyer
+
+ dreamerflyer
+Joined:
+Jun 11, 2011
+Messages:
+526
+this is long long old thread.....i use 4.6.7 f1, v.normal still not correct when non uniform scale...so sad...
+ 
+dreamerflyer, Jul 30, 2015
+#16
+dreamerflyer
+
+ dreamerflyer
+Joined:
+Jun 11, 2011
+Messages:
+526
+aubergine said: ↑
+vertex and normals come in already scaled, but tangents do not?
+Click to expand...
+hi aubergine,u sure v.normal is correct?I use 4.6.7f1,see it not ...
+ 
+dreamerflyer, Jul 30, 2015
+#17
+dreamerflyer
+
+ dreamerflyer
+Joined:
+Jun 11, 2011
+Messages:
+526
+any ? I test non_uniform scale in unity5.1.2f1,when scale.y=3 ,batching the mesh,then v.normal look not correct,still not fixed this??
+ 
+Attached Files:
+
+bug.jpg
+bug.jpg
+
+File size:
+605.8 KB
+Views:
+141
+Last edited: Jul 31, 2015
+dreamerflyer, Jul 31, 2015
+#18
+dreamerflyer
+
+ dreamerflyer
+Joined:
+Jun 11, 2011
+Messages:
+526
+aubergine said: ↑
+vertex and normals come in already scaled, but tangents do not?
+Click to expand...
+it seems both them not work when batching.
+ 
+dreamerflyer, Jul 31, 2015
+#19
+dreamerflyer
+
+ dreamerflyer
+Joined:
+Jun 11, 2011
+Messages:
+526
+Aras said: ↑
+We're fixing this in Unity 5.0. In there, mesh scaling is never done on the CPU. All the vertex shaders are expected to normalize normals & tangents after transforming them into whatever space they need for lighting.
+Click to expand...
+Hi Aras,how about non uniform scale batching in unity 5，it seem s not work.
+ 
+dreamerflyer, Jul 31, 2015
+#20
+dreamerflyer
+
+ dreamerflyer
+Joined:
+Jun 11, 2011
+Messages:
+526
+how about this ?
+ 
+dreamerflyer, Aug 2, 2015
+#21
+dreamerflyer
+
+ dreamerflyer
+Joined:
+Jun 11, 2011
+Messages:
+526
+up
+ 
+dreamerflyer, Aug 6, 2015
+#22
+dreamerflyer
+
+ dreamerflyer
+Joined:
+Jun 11, 2011
+Messages:
+526
+this is very hard to fixed?I do not think so...Only calculate changed vertex in cpu then upload to vertex buffer for gpu,this is very hard?????Why unity team maybe exist bout 10 years,still not fixed this very very base function ??SO disappoint about unity team:oops:
+ 
+dreamerflyer, Sep 1, 2015
+#23
+(You must log in or sign up to reply here.)
