@@ -33,6 +33,8 @@ error CS0101: The namespace `FairyGUI' already contains a definition for `CopyPa
 
 --- 
 
+## github 上clone下来有问题
+
 点击FairyGUI/Scenes场景
 
 运行 Example 02 - Bag.unity 场景报错 Exception: FairyGUI: invalid package 'UI/Bag@'?
@@ -44,3 +46,12 @@ FairyGUI-u4-1_5_3.unitypackage 下载
 然后删掉工程里面的所有内容，重新导入就好了
 
 然后你就看看example/Scenes 先玩玩farigui吧
+
+*注意如果你这个时候重新导入源码 会出现丢失的问题, 所以不论是开发还是更新的时候还是就直接用那个unitypackage就完了*
+
+
+## 2016-11-21 关于更新fairgui那点事
+
+如果你需要例子，下载最新 FairyGUI-u4-1_5_3.unitypackage
+
+注意更新的话会有一点问题，因为 如果你的工程里面原来有ngui的话 例子里用到uipanel ngui的uipanel 和 FairyGUI的uipanel 两者会引发编译冲突
