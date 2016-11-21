@@ -1,4 +1,4 @@
 #!/bin/sh
 git add --all
-git commit -m "add fairgui 笔记2 install.md" 
+git commit -m "add fairgui 笔记" 
 git push origin master
