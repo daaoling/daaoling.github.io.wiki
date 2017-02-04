@@ -9,6 +9,13 @@ MySQL does not support wildcards in user names. To refer to an anonymous user, s
 
 In this case, any user who connects from the local host with the correct password for the anonymous user will be permitted access, with the privileges associated with the anonymous-user account.
 
+
+mysql> grant all privileges on *.* to 'root'@'%' identified by '123456' with gra
+nt option;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> flush privileges;
+
 参考:
 
 [GRANT Syntax](http://dev.mysql.com/doc/refman/5.7/en/grant.html#grant-privileges)

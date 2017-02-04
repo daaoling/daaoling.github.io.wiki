@@ -1,0 +1,290 @@
+
+您查询的关键词是：scalinginthe-vertexshader 以下是该网页在北京时间 2016年10月10日 07:57:28 的快照；
+如果打开速度慢，可以尝试快速版；如果想更新或删除快照，可以投诉快照。
+
+百度和网页 http://forum.unity3d.com/threads/scaling-in-the-vertex-shader.197815/ 的作者无关，不对其内容负责。百度快照谨为网络故障时之索引，不代表被搜索网站的即时页面。
+
+百度一下
+Unity
+Services
+Made with Unity
+Learn
+Community
+Asset Store
+Get Unity
+Unity Account
+
+You need a Unity Account to shop in the Online and Asset Stores, participate in the Unity Community and manage your license portfolio. Login Create account
+Forums
+Answers
+Feedback
+Issue Tracker
+Blog
+Evangelists
+User Groups
+Navigation
+
+Home
+Unity
+Services
+Made with Unity
+Learn
+Community
+Forums
+Answers
+Feedback
+Issue Tracker
+Blog
+Evangelists
+User Groups
+Asset Store
+Get Unity
+Unity Account
+
+You need a Unity Account to shop in the Online and Asset Stores, participate in the Unity Community and manage your license portfolio. Login Create account
+Language
+
+中文
+�6�3�7�0�2�5
+Portugués
+Русский
+Espa�0�9ol
+日本语
+
+Unity Community
+Forums > Unity Community Support > Graphics > Shaders >
+Forums
+Forums
+
+Quick Links
+Search Forums
+Recent Posts
+Become a closed-alpha partner on the new Facebook games platform. Read more about it here.
+Enter the Samsung TIZEN App Challenge for a chance to win prizes. Read more about it here.
+New Facebook Games Platform Samsung TIZEN App Challenge
+Scaling in the vertex shader
+
+Discussion in 'Shaders' started by electrohamster, Aug 28, 2013.
+
+electrohamster
+
+ electrohamster
+Joined:
+Aug 28, 2013
+Messages:
+10
+I'm sure the answer is simple and I'm going to be mad at myself but I'm officially asking for help.
+
+I'm implementing a shader with 2 passes and in the 2nd pass i want to scale the object as a function of a slider value. This requires recalculating MVP in the shader itself so that i can multiply M by a scale matrix then multiply the result by VP. Per unity documentation I would assume that mul( _Object2World, UNITY_MATRIX_VP) would recreate MVP but is doesn't. Without writing ridiculous code to extract M from MVP, how does one get the M matrix? Is there an easier way to scale in the vertex shader?
+
+Thx!
+ 
+electrohamster, Aug 28, 2013
+#1
+mouurusai
+
+ mouurusai
+Joined:
+Dec 2, 2011
+Messages:
+215
+You want scale? Why not just multiply vertex position by some value?
+ 
+mouurusai, Aug 28, 2013
+#2
+electrohamster
+
+ electrohamster
+Joined:
+Aug 28, 2013
+Messages:
+10
+That is incorrect. You cannot scale by multiplying the vertex in the world coordinate system, it must be in the local coordinate system. Matrix multiplication is NOT communicative. Where S is the scale matrix MSVP does NOT equal MVPS.
+
+If you want to scale UNITY_MATRIX_MVP, you must first extract M, multiply it by S, then by VP. My problem is that I do not know how to get M. Does anyone know how to get M? 
+
+mouurusai said: ↑
+You want scale? Why not just multiply vertex position by some value?
+Click to expand...
+ 
+electrohamster, Aug 29, 2013
+#3
+electrohamster
+
+ electrohamster
+Joined:
+Aug 28, 2013
+Messages:
+10
+So its clear what I'm trying to do, I want to scale the object INSIDE the code. I'm creating a custom multipass toonshader and the final pass is to redraw the object in pure black, slightly larger, to create the toon like outline. Only the back facing polygons are drawn which highlights the edges of the model AND any curves on the model that transition from front to back. I am not interested in the default toonshader that comes with unity.
+ 
+electrohamster, Aug 29, 2013
+#4
+Dolkar
+
+ Dolkar
+Joined:
+Jun 8, 2013
+Messages:
+576
+By your notation, you want to do SMVP, not MSVP. The Model matrix transforms the vertex positions from model space to world space, not the other way around.
+ 
+Dolkar, Aug 29, 2013
+#5
+electrohamster
+
+ electrohamster
+Joined:
+Aug 28, 2013
+Messages:
+10
+@Dolkar
+
+You were 100% correct, SMVP works fine for scaling, however, now I'm encountering another problem. When ever I scale up by more than a few percent the scaled surfaces seem to be culled away. Scaling smaller works fine, only larger causes the culling problem. I've tried to disable culling in the shader (Cull off) but that doesn't help. If i had to guess I suspect that there is some unity magic at work that I don't know about. Suggestions?
+
+Code (csharp):
+ //scaling code
+float4x4 scaleMat;
+scaleMat[0][0] = 1.0 + _Outline;
+scaleMat[0][1] = 0.0;
+scaleMat[0][2] = 0.0;
+scaleMat[0][3] = 0.0;
+scaleMat[1][0] = 0.0;
+scaleMat[1][1] = 1.0 + _Outline;
+scaleMat[1][2] = 0.0;
+scaleMat[1][3] = 0.0;
+scaleMat[2][1] = 0.0;
+scaleMat[2][1] = 0.0;
+scaleMat[2][2] = 1.0 + _Outline;
+scaleMat[2][3] = 0.0;
+scaleMat[3][0] = 0.0;
+scaleMat[3][1] = 0.0;
+scaleMat[3][2] = 0.0;
+scaleMat[3][3] = 1.0;
+o.pos = mul( scaleMat, mul (UNITY_MATRIX_MVP, i.vertex));
+ 
+electrohamster, Aug 29, 2013
+#6
+electrohamster
+
+ electrohamster
+Joined:
+Aug 28, 2013
+Messages:
+10
+you know.... i take it back.... SMVP might not be right...
+It might only seem correct when _Outline is very small because that means scaleMat is close to the identity matrix, thus masking the error, but when I try to scale up it messes everything up creating my "culling" issue.
+ 
+electrohamster, Aug 29, 2013
+#7
+mouurusai
+
+ mouurusai
+Joined:
+Dec 2, 2011
+Messages:
+215
+I can't understand what is incorrect. Look at picture, object scaled in the object space just fine. You want object space scale did you?
+Code (csharp):
+ output.pos = mul(UNITY_MATRIX_MVP, input.vertex*_Scale);
+[​IMG]
+ 
+mouurusai, Aug 29, 2013
+#8
+Dolkar
+
+ Dolkar
+Joined:
+Jun 8, 2013
+Messages:
+576
+You have culling issues because Unity handles frustum culling by computing the bounding boxes of your meshes. But Unity has no way of telling whether you're scaling or moving them in any way in your shader. So you should manually scale the bounding box to the maximum scale of the mesh.
+ 
+Dolkar, Aug 29, 2013
+#9
+electrohamster
+
+ electrohamster
+Joined:
+Aug 28, 2013
+Messages:
+10
+I'm not entirely certain where I should modify the bounding box. I tried in script, but it seems to have no effect. Should this be done in editor?
+
+Code (csharp):
+void Start ()
+    {  
+        Mesh mesh = GetComponent<MeshFilter>().mesh;
+        Bounds bounds = mesh.bounds;
+        bounds.Expand( 300000.0f );
+        mesh.bounds = bounds;
+    }
+ 
+electrohamster, Aug 30, 2013
+#10
+Neutron
+
+ Neutron
+Joined:
+Apr 25, 2011
+Messages:
+21
+Bear in mind that dynamic batching will screw up any effect like this, as multiple meshes get combined into one super mesh.
+ 
+Neutron, Aug 30, 2013
+#11
+gustavolsson
+
+ gustavolsson
+Joined:
+Jan 14, 2011
+Messages:
+279
+Code (csharp):
+o.pos = mul( scaleMat, mul (UNITY_MATRIX_MVP, i.vertex));
+The above code will scale the coordinate in clip space, not in local space! What you want to do is:
+
+Code (csharp):
+o.pos = mul(UNITY_MATRIX_MVP, mul (scaleMat, i.vertex));
+Using matrix multiplication in this way is not very efficient though. A uniform scale matrix is equivalent to the following, like mouurusai said:
+
+Code (csharp):
+o.pos = mul(UNITY_MATRIX_MVP, i.vertex * _Outline);
+However, this scales the model with respect to the local origin of the mesh. For an outline effect, you probably want to move vertices outward along their normals, like this:
+
+Code (csharp):
+o.pos = mul(UNITY_MATRIX_MVP, i.vertex + i.normal * _Outline);
+(Also make sure that the mesh you're scaling is completely smooth, so that triangles share vertices)
+
+Hope this helps :)
+ 
+Last edited: Aug 31, 2013
+gustavolsson, Aug 31, 2013
+#12
+Corefire
+
+ Corefire
+Joined:
+Feb 5, 2013
+Messages:
+1
+I've been playing around with Unity 5 and found out some interesting things through experimentation. The reason you can’t just multiply a vertex.xyz by scale is due to batching. If you only have one object then scale will be relative to the objects origin point. (It will scale right) If unity batches your objects then the origin becomes world space (0,0,0) and all the objects are scaled out and move away from their correct positions in world space.
+
+
+The way I got around this is to pass the local objects vertex positions into the shader by using any unused channel such as color or normal. I then multiplied my normal by scale and added it to the vertices. 
+
+Code (CSharp):
+v.vertex.xyz += v.normal.xyz * _scale;
+ 
+o.pos = mul(UNITY_MATRIX_MVP, v.vertex );
+You can tell if you passed them in right by just setting the vertex = normal. The object should be drawn at (0,0,0) regardless of where you move the game object. If you do this then scale of 0 will be regular size and 1 would be double, 2 would be 3 time the size, ect… 
+
+You can also test this by scaling using vertex.xyz *= _scale with two objects that are batched then inverse one of the scales of the game object, you will see the set pass calls go up by one and both will be scaled and drawn in the right position.
+
+
+This is an old thread but I hope this helps people out. It took me a while to figure out why my code wasn’t working and a solution that worked.
+ 
+Corefire, Sep 7, 2015
+#13
+Soraphis likes this.
+(You must log in or sign up to reply here.)

@@ -1,0 +1,215 @@
+
+您查询的关键词是：dynamicbatchingmessing-with-the- 以下是该网页在北京时间 2016年10月09日 22:59:45 的快照；
+如果打开速度慢，可以尝试快速版；如果想更新或删除快照，可以投诉快照。
+
+百度和网页 http://forum.unity3d.com/threads/dynamic-batching-messing-with-the-vertex-local-position.407325/ 的作者无关，不对其内容负责。百度快照谨为网络故障时之索引，不代表被搜索网站的即时页面。
+
+百度一下
+   
+Unity
+Services
+Made with Unity
+Learn
+Community
+Asset Store
+Get Unity
+Unity Account
+
+You need a Unity Account to shop in the Online and Asset Stores, participate in the Unity Community and manage your license portfolio. Login Create account
+Forums
+Answers
+Feedback
+Issue Tracker
+Blog
+Evangelists
+User Groups
+Navigation
+
+Home
+Unity
+Services
+Made with Unity
+Learn
+Community
+Forums
+Answers
+Feedback
+Issue Tracker
+Blog
+Evangelists
+User Groups
+Asset Store
+Get Unity
+Unity Account
+
+You need a Unity Account to shop in the Online and Asset Stores, participate in the Unity Community and manage your license portfolio. Login Create account
+Language
+
+中文
+�6�3�7�0�2�5
+Portugués
+Русский
+Espa�0�9ol
+日本语
+
+Unity Community
+Forums > Unity Community Support > Graphics > Shaders >
+Forums
+Forums
+
+Quick Links
+Search Forums
+Recent Posts
+The 5.5 Beta is now available. Click here for more details!
+Get early access to our Google Daydream Technical preview. Click here for more details!
+Become a closed-alpha partner on the new Facebook games platform. Read more about it here.
+Enter the Samsung TIZEN App Challenge for a chance to win prizes. Read more about it here.
+Download the 5.5 Beta Now Daydream Preview New Facebook Games Platform Samsung TIZEN App Challenge
+dynamic batching messing with the vertex local position?
+
+Discussion in 'Shaders' started by geroppo, May 29, 2016.
+
+geroppo
+
+ geroppo
+Joined:
+Dec 24, 2012
+Messages:
+105
+Today I lost 4 hours trying to understand why a simple vertex scaling wasn't working, I had something like this:
+
+Code (CSharp):
+v2f vert (appdata v)
+            {
+                v2f o;
+                o.vertex = mul(UNITY_MATRIX_MVP,  float4 ( v.vertex.xyz * _Size , v.vertex.w));
+                o.uv = TRANSFORM_TEX(v.uv, _MainTex);
+           
+                return o;
+            }
+And this were the results
+Screenshot_1.png 
+For some reason the mesh was looking fine, but the texture was smaller and pushed back. After spending 4 hours trying to see why this simple scaling wasn't working, I found out this guy:
+http://forum.unity3d.com/threads/scaling-in-the-vertex-shader.197815/#post-2283678
+He says:
+If unity batches your objects then the origin becomes world space (0,0,0)
+Click to expand...
+Why does this happens? And how can I get the real local position without using tricks.
+And of course, disabling dynamic batching fixed the problem:
+Screenshot_2.png
+ 
+Last edited: May 29, 2016
+geroppo, May 29, 2016
+#1
+AcidArrow
+
+ AcidArrow
+Joined:
+May 20, 2010
+Messages:
+3,139
+Batching means GPU sees the batched things as "one" so they share things like origin.
+ 
+AcidArrow, May 29, 2016
+#2
+geroppo
+
+ geroppo
+Joined:
+Dec 24, 2012
+Messages:
+105
+And what methods do I have to get the local position of each mesh ?
+ 
+geroppo, May 29, 2016
+#3
+hippocoder
+
+ hippocoder
+Digital Ape Moderator
+
+Joined:
+Apr 11, 2010
+Messages:
+17,772
+Pass it to the shader via material property block.
+ 
+hippocoder, May 29, 2016
+#4
+geroppo
+
+ geroppo
+Joined:
+Dec 24, 2012
+Messages:
+105
+I see...in my case I have serveral meshes, so I should make a component with the method OnWillRenderObject that will set that property, and then attach that component to all of those meshes, right ?
+ 
+geroppo, May 29, 2016
+#5
+hippocoder
+
+ hippocoder
+Digital Ape Moderator
+
+Joined:
+Apr 11, 2010
+Messages:
+17,772
+Well ideally you'll want to use instancing I guess in 5.4. Doing this with property blocks will not break instancing, which is basically the new batching.
+
+In 5.3 I don't know. You'll have to try stuff out.
+ 
+hippocoder, May 29, 2016
+#6
+AcidArrow
+
+ AcidArrow
+Joined:
+May 20, 2010
+Messages:
+3,139
+Not sure what you want to do exactly, but assuming the positions don't change at runtime, you can encode the positions in vertex colors and then read those in the shader.
+ 
+AcidArrow, May 29, 2016
+#7
+zeroyao
+
+ zeroyao
+Unity Technologies
+
+Joined:
+Mar 28, 2013
+Messages:
+110
+If your shader effect requires vertices to be in model space, add
+Code (CSharp):
+"DisableBatching"="True"
+in your subshader's tag section, to explicitly tell Unity "dont' batch my renderers by transforming vertices into world space", without the need to turn off dynamic batching for your entire project.
+
+As @hippocoder said, In 5.4 you should be able to use GPU Instancing to solve your problem.
+ 
+zeroyao, Jun 7, 2016
+#8
+geroppo
+
+ geroppo
+Joined:
+Dec 24, 2012
+Messages:
+105
+zeroyao said: ↑
+If your shader effect requires vertices to be in model space, add
+Code (CSharp):
+"DisableBatching"="True"
+in your subshader's tag section, to explicitly tell Unity "dont' batch my renderers by transforming vertices into world space", without the need to turn off dynamic batching for your entire project.
+
+As @hippocoder said, In 5.4 you should be able to use GPU Instancing to solve your problem.
+Click to expand...
+Wow thanks, thats better than disabling it for the entire project :p And I don't think gpu instancing could have helped in this case because the meshes aren't all the same. Here's the finished effect: 
+
+Anyway thanks everyone for the info.
+ 
+geroppo, Jun 7, 2016
+#9
+(You must log in or sign up to reply here.)

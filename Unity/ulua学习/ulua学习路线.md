@@ -43,6 +43,7 @@ to set user config
 
 [Lua & Unity 接口 API (1)](http://ss.sysu.edu.cn/~pml/se347/12_lua-unity_interface.html#lua)
 
+[用好Lua+Unity，让性能飞起来——Lua与C#交互篇](http://blog.uwa4d.com/archives/USparkle_Lua.html)
 ## 框架细节学习
 
 * 框架流程图
