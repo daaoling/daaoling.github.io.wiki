@@ -37,4 +37,17 @@ C:\Program Files\MongoDB\Server\3.4\mongod.cfg
 
 ![start_mongo](./start_mongodb.png)
 
-# Quick Start
+# Center OS
+
+https://docs.mongodb.com/manual/tutorial/install-mongodb-on-red-hat/
+
+Create a /etc/yum.repos.d/mongodb-org-3.4.repo file so that you can install MongoDB directly, using yum.
+
+sudo yum install -y mongodb-org
+
+systemctl start mongod.service
+
+systemctl list-units --type service
+
+<!--https://www.cyberciti.biz/faq/check-running-services-in-rhel-redhat-fedora-centoslinux/-->
+

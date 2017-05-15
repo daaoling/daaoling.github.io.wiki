@@ -88,3 +88,18 @@ offical [install reference](https://github.com/coreybutler/nvm-windows/wiki)
     nvm -verion //test if nvm install 
     nvm install v6.9.5 //install v6.9.5 in NVM_HOME
     nvm use 6.9.5 //NVM_SYMLINK to v6.9.5 install PATH
+
+
+# CenterOS 7
+
+https://github.com/cnpm/nvm
+
+git clone https://github.com/cnpm/nvm.git ~/.nvm && cd ~/.nvm && git checkout `git describe --abbrev=0 --tags`
+
+add this line to ~/.bash_profile and source it
+    . ~/.nvm/nvm.sh 
+
+use mirror 
+append to .bash_profile, and `source .bash_profile`, also you can using .bashrc file as well
+
+  NVM_NODEJS_ORG_MIRROR=http://npm.taobao.org/mirrors/node
