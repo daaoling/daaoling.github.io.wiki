@@ -23,6 +23,8 @@ https://www.jetbrains.com/idea/download/download-thanks.html
         Class
         Symbol
 
+AutoScoreFromSource
+
 *Filter Meta*            
 (https://blog.jetbrains.com/idea/2011/04/intellij-idea-does-not-show-some-files-know-the-hiding-places/)
 
