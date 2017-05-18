@@ -67,8 +67,10 @@ offical [install reference](https://github.com/coreybutler/nvm-windows/wiki)
 
 2.extract to C:\nvm-noinstall, execute intsall.cmd to set some variable
 
-![image_1bef2a6l71i3pj6dh9t10qmj3e9.png-46.7kB][1]
-![image_1bef3eu0sj7b134pl771ivfm3rm.png-2.8kB][2]
+![1](./png/1.png)
+![2](./png/2.png)
+<!--![image_1bef2a6l71i3pj6dh9t10qmj3e9.png-46.7kB][1]-->
+<!--![image_1bef3eu0sj7b134pl771ivfm3rm.png-2.8kB][2]-->
 
 3.set PATH 
 
@@ -78,7 +80,8 @@ offical [install reference](https://github.com/coreybutler/nvm-windows/wiki)
 
 5.config
 
-![image_1bef4gsp11fp5h82pri1cfop841t.png-8.5kB][3]
+<!--![image_1bef4gsp11fp5h82pri1cfop841t.png-8.5kB][3]-->
+![3](./png/3.png)
 
 6.test
 
