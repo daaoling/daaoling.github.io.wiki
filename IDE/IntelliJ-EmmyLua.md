@@ -29,5 +29,13 @@ AutoScoreFromSource
 (https://blog.jetbrains.com/idea/2011/04/intellij-idea-does-not-show-some-files-know-the-hiding-places/)
 
 
+## LiveTmeplate 
+
+Lua Singleton
+
+![LuaCodeTemplate](./LuaCodeTemplate.png)
+
+
+
 
 
