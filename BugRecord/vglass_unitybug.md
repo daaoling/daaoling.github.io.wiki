@@ -1,4 +1,4 @@
-WorldToViewportPoint 的一个血案
+# WorldToViewportPoint 的一个血案
 
 The bottom-left of the camera is (0,0); the top-right is (1,1)
 
@@ -38,3 +38,13 @@ https://forum.unity3d.com/threads/camera-worldtoscreenpoint-bug.85311/
 这里的z 比较小 可能还要弄大点比较好
 
 ![原理](./2017-7-12-14-57.jpg)
+
+update:
+
+换成镜像位置了
+
+
+# Camera.main.transform 
+
+Camera.main.transform 最好不要用 
+因为Camera.main.setactive(false)的时候会Camera.main = null
