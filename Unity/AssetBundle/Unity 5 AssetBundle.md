@@ -1,22 +1,6 @@
 # Unity 5 AssetBundle
 
-youtube的教程
-
-unity best practice
-http://blog.shuiguzi.com/2016/12/15/Assets_Objects_serialization/
-
-知乎的经验
-http://catchchallenger.first-world.info/wiki/Quick_Benchmark:_Gzip_vs_Bzip2_vs_LZMA_vs_XZ_vs_LZ4_vs_LZO
-https://zhuanlan.zhihu.com/p/25655986
-
-https://blogs.unity3d.com/cn/category/technology/
-http://unitytaiwan.blogspot.com/
-
-https://zhuanlan.zhihu.com/p/21949663
-
-
-
-build option
+## Build
 
 始终启动
     CollectDependencies
@@ -55,8 +39,8 @@ There is 2 Manifest
         include all the assetbundle
         include all the assetbundle dependencies
 
-
-load
+## Load
+    
     www.assetbundle
         assetbundlestream decompressbuff
     createfromfile
@@ -68,36 +52,14 @@ Asset => AssetBundleMaping
     asset database
     metafile
 
-BuildAssetBundle
-
-AssetBundleBuild
-
-Build
-
-    path.ab
-    path.ab.manifest
-    asset1.ab
-    asset1.ab.manifest
-
-
 Incremental Build
     TypeTree Change
         RunTime ClassType Change
             like upgrade to new version of unity
         Script type tree Change
             like change the public members
+
 Generate AssetBundle Hash
 
 
-阿唐的打包
-AssetGraph
-KSFrameWork ab的加载
-
-
-https://www.youtube.com/watch?v=gVUgF2ZHveo&t=24s
-https://www.youtube.com/watch?v=OU2Yl7iGkwg
-
-https://forum.unity3d.com/threads/new-assetbundle-build-system-in-unity-5-0.293975/
-https://forum.unity3d.com/threads/the-assetbundle-manager-tutorial-q-a.354400/#post-2325204
-
-http://forum.china.unity3d.com/thread-16824-1-2.html
+## LoadAsset
