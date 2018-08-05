@@ -47,9 +47,6 @@ ShaderLab: other commands => Category
         }
     }
 
-
-
-
 # ShaderLab Format
 
 surface / vetex&fragment / fixed function
