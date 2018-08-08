@@ -34,24 +34,7 @@ http://forum.china.unity3d.com/thread-16824-1-2.html
 
 
 
-what is Assets
-    guid, local file Id
-    guid, file => Instance ID 
 
-        Unity 5.4 note: Unity 5.4 altered the representation of transforms in memory. Each root transform's entire child hierarchy is stored in compact, contiguous regions of memory. When instantiating new GameObjects that will be instantly reparented into another hierarchy, consider using the new GameObject.Instantiate overloads which accept a parent argument.
-
-Build
-    Quick start (Build Result)
-    lzm4 vs lz4 (compare link)
-    https://catchchallenger.first-world.info/wiki/Quick_Benchmark:_Gzip_vs_Bzip2_vs_LZMA_vs_XZ_vs_LZ4_vs_LZO
-    Asset Assignment Strategies
-    
-Load
-    different load type => loadfromfile
-    how to manage loaded assetbundle (unload usage)
-
-Download 
-    www vs webrequest
 
 
 
