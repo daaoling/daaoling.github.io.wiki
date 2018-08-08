@@ -1,10 +1,11 @@
 
 #1.授权
 
-	grant all on *.* to 'root'@'%';
+	grant all on *.* to 'root'@'%'; 
+  (5.7.20 error ERROR 1133 (42000): Can't find any matching row in the user table)
 
 MySQL does not support wildcards in user names. To refer to an anonymous user, specify an account with an empty user name with the GRANT statement:
-	
+
 	GRANT ALL ON test.* TO ''@'localhost';
 
 In this case, any user who connects from the local host with the correct password for the anonymous user will be permitted access, with the privileges associated with the anonymous-user account.
@@ -47,5 +48,4 @@ SET PASSWORD [FOR user] = password_option
 password_option: {
     PASSWORD('auth_string')
   | OLD_PASSWORD('auth_string')
-  | 'hash_string'
-}
+  | 'hash_string

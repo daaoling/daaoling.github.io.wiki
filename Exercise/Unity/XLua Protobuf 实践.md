@@ -12,7 +12,7 @@
 
 ## pbc
 
-**c 直接解析Pb 格式** (use protobuf.c)
+**c 直接解析Pb 格式** (use protobuf.lua => protobuf.c)
 
 但是有一个不知道算什么的bug 
 https://github.com/cloudwu/pbc/issues/27

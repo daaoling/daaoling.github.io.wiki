@@ -38,6 +38,8 @@ However, to avoid confusion, it is best if you use only one file.
 If your PC uses a boot loader where C: is not the boot drive, your only option is to use the my.ini file.
 Whichever option file you use, it must be a plain text file
 
+if not exit in zip file (5.7.x you shuld create by you self)
+
 An option file can be created and modified with any text editor, such as Notepad.
 For example, if MySQL is installed in C:/mysql and the data directory is in C:/mysql/data,
 you can create an option file containing a [mysqld] section to specify values for the basedir and datadir options:
