@@ -52,3 +52,8 @@ centos
  python3 setup.py install
 
 
+ # python 环境部署管理
+
+ https://www.jianshu.com/p/eaee1fadc1e9
+
+
