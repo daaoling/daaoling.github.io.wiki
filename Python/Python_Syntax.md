@@ -31,3 +31,8 @@ That applies only to Unix-like operating systems. Windows, for example, doesn't 
 
 意思就是windows不加这一行都可以
 
+
+
+
+if __name__=='__main__':
+    test()
