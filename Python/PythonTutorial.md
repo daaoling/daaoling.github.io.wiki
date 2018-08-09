@@ -40,8 +40,16 @@ mac
     brew install python3
 
 centos
+    python2 系统自带
 
-    yum install python3
+    源码安装 python3
+    https://blog.csdn.net/chief_victo/article/details/80425431
+
+    记得ssl 一定要装 不然邮件模块有问题
+
+    centos 开启25端口解封
+
+https://cloud.tencent.com/developer/devdocs
 
 # pip source 
 
