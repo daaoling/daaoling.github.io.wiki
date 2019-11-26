@@ -43,3 +43,7 @@ http://answers.unity3d.com/questions/934354/loadlevelasync-stops-at-90.html
 http://answers.unity3d.com/questions/377666/how-do-you-use-asyncoperationallowsceneactivation.html
 
 http://unity3d-book.blogspot.jp/2014/03/unity3d-preloading-scenes-with.html
+
+
+
+svn export -r 33731 https://192.168.0.8/svn/lylc3d/program/client/abpack/window_x64 ./export

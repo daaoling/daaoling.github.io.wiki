@@ -10,9 +10,18 @@ MySQL does not support wildcards in user names. To refer to an anonymous user, s
 
 In this case, any user who connects from the local host with the correct password for the anonymous user will be permitted access, with the privileges associated with the anonymous-user account.
 
+       grant all privileges on *.* to 'root'@'172.18.130.119' identified by '8ZoD$8Y5&XQk8U7O' with grant option;
+       grant all privileges on *.* to 'root'@'127.%' identified by '8ZoD$8Y5&XQk8U7O' with grant option;
+       grant all privileges on *.* to 'root'@'127.%' identified by '8ZoD$8Y5&XQk8U7O' with grant option;
 
-mysql> grant all privileges on *.* to 'root'@'%' identified by '123456' with gra
-nt option;
+       grant all privileges on *.* to 'root'@'125.77.168.60' identified by '8ZoD$8Y5&XQk8U7O' with grant option;
+       ---测试服连接
+       grant all privileges on *.* to 'root'@'120.79.85.158' identified by '8ZoD$8Y5&XQk8U7O' with grant option;
+
+       后台           mysql -h 125.77.168.60 -u root -p 3360
+       自己运营服    mysql -h 125.77.168.60 -u root -p 3360    
+
+mysql> grant all privileges on *.* to 'root'@'%' identified by '123456' with grant option;
 Query OK, 0 rows affected (0.01 sec)
 
 mysql> flush privileges;
